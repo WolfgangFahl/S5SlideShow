@@ -384,6 +384,11 @@ class Render {
 				'slides' => [ $this, 'slides_parse' ],
 				'slidecss' => [ $this, 'slidecss_parse' ],
 			] );
+			// parse() keeps the state between slides (clearState false);
+			// MediaWiki 1.39 then has no ParserOutput yet, so initialize it once
+			$this->slideParser->startExternalParse(
+				$this->sTitle, $this->getParserOptions(), Parser::OT_HTML, true
+			);
 		}
 		return $this->slideParser;
 	}
